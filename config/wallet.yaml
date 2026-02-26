@@ -1,0 +1,22 @@
+wallet:
+  sol: 0.5
+  usdt_bsc: 250
+  usdc_arb: 100
+  usdc_pol: 5
+  usdc_base: 100
+  eth_mainnet: 0.12
+
+filters:
+  min_liquidity_usd: 200000
+  min_24h_volume_usd: 300000
+  max_price_impact_bps: 60
+  allowed_bonus: [50, 20]
+  required_multiplier: 0.85
+
+chains:
+  - ethereum
+  - bsc
+  - base
+  - arbitrum
+  - polygon
+  - solana

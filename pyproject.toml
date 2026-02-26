@@ -1,0 +1,24 @@
+[project]
+name = "okx-boost"
+version = "0.1.0"
+description = "OKX Boost pair screener + gas-window analyzer + report generator"
+requires-python = ">=3.12"
+dependencies = [
+  "requests>=2.32.3",
+  "pydantic>=2.10.6",
+  "python-dateutil>=2.9.0",
+  "pyyaml>=6.0.2",
+  "playwright>=1.58.0",
+]
+
+[project.scripts]
+okx-boost = "okx_boost.main:main"
+okx-boost-monitor = "okx_boost.boost_monitor:main"
+okx-boost-build-ranking = "okx_boost.ranking_build:main"
+okx-boost-group-check = "okx_boost.group_lookup:main"
+okx-boost-run-all = "okx_boost.run_all:main"
+okx-boost-dune-queries = "okx_boost.dune_queries:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

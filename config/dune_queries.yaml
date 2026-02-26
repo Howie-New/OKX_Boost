@@ -1,0 +1,37 @@
+# OKX Boost - Dune query templates (public query IDs)
+# 可按需替换 query_id 为你验证过更贴近 Boost 的版本
+queries:
+  - key: okx_wallet_addresses
+    name: OKX wallets by chain
+    query_id: 2684376
+    category: participants
+    freshness_hours: 24
+    note: "用于观察 OKX 相关地址分布（链别）"
+
+  - key: aggregator_weekly_volume
+    name: DEX volume by aggregator (weekly)
+    query_id: 6394007
+    category: chain_flow
+    freshness_hours: 24
+    note: "用于观察 OKX 聚合器在聚合器赛道的量级变化"
+
+  - key: aggregator_share
+    name: OKX Asset Flow
+    query_id: 1641048
+    category: market_share
+    freshness_hours: 24
+    note: "用于观察 OKX 资产流向变化（参与热度与阶段切换参考）"
+
+  - key: gas_fee_aggregator_compare
+    name: Ethereum gas fee analysis (aggregators)
+    query_id: 5135365
+    category: cost_efficiency
+    freshness_hours: 24
+    note: "用于观察 OKX 与其他聚合器 gas 成本差异"
+
+  - key: daily_dex_volume
+    name: Daily DEX volume
+    query_id: 4388
+    category: market_regime
+    freshness_hours: 24
+    note: "用于判断大盘 DEX 活跃度（风险偏好环境）"
