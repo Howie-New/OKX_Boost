@@ -40,36 +40,33 @@ def build_run_report(root: Path) -> RunReport:
     tier_50_market = sorted([c for c in strict_market if c.bonus_percent == 50], key=lambda x: x.score, reverse=True)
     tier_20_market = sorted([c for c in strict_market if c.bonus_percent == 20], key=lambda x: x.score, reverse=True)
 
-    picked = tier_50_market[:3]
-    if len(picked) < 3:
-        picked.extend(tier_20_market[: 3 - len(picked)])
+    # Priority (hard):
+    # 1) 50% + market-pass
+    # 2) 50% + fallback (no market-pass)
+    # 3) 20% + market-pass
+    # 4) 20% + fallback (no market-pass)
+    picked = []
+    used: set[tuple[str, str]] = set()
 
-    # fallback: if market thresholds leave <3,补位 from strict_all (still token=other + quote=group1)
-    if len(picked) < 3:
-        used = {(c.chain, c.address.lower()) for c in picked}
-        tier_50_fallback = [
-            c
-            for c in sorted([x for x in strict_all if x.bonus_percent == 50], key=lambda x: x.score, reverse=True)
-            if (c.chain, c.address.lower()) not in used
-        ]
-        for c in tier_50_fallback:
-            if len(picked) >= 3:
+    def _append_candidates(candidates: list, limit: int = 3) -> None:
+        for c in candidates:
+            key = (c.chain, c.address.lower())
+            if key in used:
+                continue
+            if len(picked) >= limit:
                 break
             picked.append(c)
-            used.add((c.chain, c.address.lower()))
+            used.add(key)
 
-    if len(picked) < 3:
-        used = {(c.chain, c.address.lower()) for c in picked}
-        tier_20_fallback = [
-            c
-            for c in sorted([x for x in strict_all if x.bonus_percent == 20], key=lambda x: x.score, reverse=True)
-            if (c.chain, c.address.lower()) not in used
-        ]
-        for c in tier_20_fallback:
-            if len(picked) >= 3:
-                break
-            picked.append(c)
-            used.add((c.chain, c.address.lower()))
+    _append_candidates(tier_50_market)
+
+    tier_50_fallback = sorted([x for x in strict_all if x.bonus_percent == 50], key=lambda x: x.score, reverse=True)
+    _append_candidates(tier_50_fallback)
+
+    _append_candidates(tier_20_market)
+
+    tier_20_fallback = sorted([x for x in strict_all if x.bonus_percent == 20], key=lambda x: x.score, reverse=True)
+    _append_candidates(tier_20_fallback)
 
     recommendations = [
         Recommendation(
